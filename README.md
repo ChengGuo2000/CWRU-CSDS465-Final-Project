@@ -15,7 +15,7 @@ python prepare_pooled_splits.py --project-dir "$PWD" --seed 42
 
 This creates `pooled_70_15_15/{train,val,test}.csv`. When the source CSVs lack recording-run IDs, this is a stratified **trial-level** split, not a run-held-out evaluation; do not directly equate its accuracy with original generalization.
 
-## Set up on HPC
+## Setup
 
 Run from the root directory:
 
@@ -38,10 +38,7 @@ Other architectures have analogous `.slurm` files. To submit all ViT jobs at onc
 
 ## Summaries and figures (CPU only)
 
-After training, run:
-
 ```bash
-source .venv/bin/activate
 python collect_results.py           # Consolidated performance / latency tables
 python plot_results.py              # Main comparison plots
 python plot_learning_grids.py       # Four learning-curve grids
