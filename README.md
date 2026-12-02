@@ -28,10 +28,12 @@ bash setup_env.sh
 All models are trained for **500 epochs** with PyTorch, batch size 32, AdamW (LR `3e-4`, weight decay `0.01`), and best-validation-loss checkpoint selection. Submit jobs from the root directory:
 
 ```bash
-sbatch slurm_files/shallow_convnet.slurm        # CNN, original T→E
-sbatch slurm_files/1m_conv_pooled.slurm         # CNN, pooled 70/15/15
-sbatch slurm_files/purevit_1m_original.slurm    # Pure ViT, original T→E
-sbatch slurm_files/convvit_1m_pooled.slurm      # ConvViT, pooled 70/15/15
+sbatch slurm_files/shallow_convnet.slurm            # CNN, original T→E
+sbatch slurm_files/shallow_pooled.slurm             # CNN, pooled 70/15/15
+sbatch slurm_files/purevit_1m_original.slurm        # Pure ViT, original T→E
+sbatch slurm_files/purevit_1m_pooled.slurm          # Pure ViT, pooled 70/15/15
+sbatch slurm_files/convvit_1m_original.slurm        # ConvViT, original T→E
+sbatch slurm_files/convvit_1m_pooled.slurm          # ConvViT, pooled 70/15/15
 ```
 
 Other architectures have analogous `.slurm` files. To submit all ViT jobs at once, use `bash submit_vit_jobs.sh`. Ensure the output subdirectories referenced in the SLURM scripts exist **before** submitting jobs. All experiment results and `.out`/`.err` logs stay within `results/` and `outputs/`, respectively.
@@ -39,10 +41,11 @@ Other architectures have analogous `.slurm` files. To submit all ViT jobs at onc
 ## Summaries and figures (CPU only)
 
 ```bash
-python collect_results.py           # Consolidated performance / latency tables
-python plot_results.py              # Main comparison plots
-python plot_learning_grids.py       # Four learning-curve grids
-python plot_training_tradeoffs.py   # Accuracy vs. parameters / training time
+python collect_results.py               # Consolidated performance / latency tables
+python plot_results.py                  # Main comparison plots
+python plot_learning_grids.py           # Four learning-curve grids
+python plot_training_tradeoffs.py       # Accuracy vs. parameters / training time
+python plot_subject_accuracy_all.py     # Across subjects accuracy
 ```
 
 Generated tables and plots are saved under `results/comparisons/`. Per-model results include accuracy, macro-F1, Cohen's kappa, learning curves, subject-wise accuracy, model complexity, and CPU/GPU inference latency, along with total training wall-clock time.
