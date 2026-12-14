@@ -28,12 +28,12 @@ bash setup_env.sh
 All models are trained for **500 epochs** with PyTorch, batch size 32, AdamW (LR `3e-4`, weight decay `0.01`), and best-validation-loss checkpoint selection. Submit jobs from the root directory:
 
 ```bash
-sbatch slurm_files/shallow_convnet.slurm            # CNN, original T→E
-sbatch slurm_files/shallow_pooled.slurm             # CNN, pooled 70/15/15
-sbatch slurm_files/purevit_1m_original.slurm        # Pure ViT, original T→E
-sbatch slurm_files/purevit_1m_pooled.slurm          # Pure ViT, pooled 70/15/15
-sbatch slurm_files/convvit_1m_original.slurm        # ConvViT, original T→E
-sbatch slurm_files/convvit_1m_pooled.slurm          # ConvViT, pooled 70/15/15
+sbatch slurm_files/shallow_convnet.slurm            # CNN, original split
+sbatch slurm_files/shallow_pooled.slurm             # CNN, pooled 70/15/15 split
+sbatch slurm_files/purevit_1m_original.slurm        # Pure ViT, original split
+sbatch slurm_files/purevit_1m_pooled.slurm          # Pure ViT, pooled 70/15/15 split
+sbatch slurm_files/convvit_1m_original.slurm        # ConvViT, original split
+sbatch slurm_files/convvit_1m_pooled.slurm          # ConvViT, pooled 70/15/15 split
 ```
 
 Other architectures have analogous `.slurm` files. To submit all ViT jobs at once, use `bash submit_vit_jobs.sh`. Ensure the output subdirectories referenced in the SLURM scripts exist **before** submitting jobs. All experiment results and `.out`/`.err` logs stay within `results/` and `outputs/`, respectively.
