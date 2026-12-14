@@ -4,7 +4,7 @@ We compare **8 CNNs, 4 Pure ViTs, and 4 convolution-enhanced ViTs** for four-cla
 
 ## Data preparation
 
-- **Dataset:** [BCI Competition IV, Dataset 2a](https://www.bbci.de/competition/iv/) ([description](https://www.bbci.de/competition/iv/desc_2a.pdf)) — 9 participants, 22 EEG channels, 4 imagined-movement classes.
+- **Dataset:** [BCI Competition IV, Dataset 2a](https://www.bbci.de/competition/iv/) ([description](https://www.bbci.de/competition/iv/desc_2a.pdf), [true labels](https://www.bbci.de/competition/iv/results/ds2a/true_labels.zip)) — 9 participants, 22 EEG channels, 4 imagined-movement classes.
 - Download the **GDF recordings** and the released **evaluation labels** from the dataset page.
 - Open the **preprocessing `.ipynb` notebook in this project's root folder** in Google Colab. It loads GDF recordings using MNE-Python, extracts/preprocesses the trials, and exports `train.csv`, `val.csv`, and `test.csv` to the project root. The training scripts read these CSVs directly.
 - To create the *separate* pooled split from those CSVs (once):
