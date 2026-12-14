@@ -36,7 +36,7 @@ sbatch slurm_files/convvit_1m_original.slurm        # ConvViT, original split
 sbatch slurm_files/convvit_1m_pooled.slurm          # ConvViT, pooled 70/15/15 split
 ```
 
-Other architectures have analogous `.slurm` files. To submit all ViT jobs at once, use `bash submit_vit_jobs.sh`. Ensure the output subdirectories referenced in the SLURM scripts exist **before** submitting jobs. All experiment results and `.out`/`.err` logs stay within `results/` and `outputs/`, respectively.
+Other architectures have analogous `.slurm` files in the `slurm_files` folder. To submit all ViT jobs at once, use `bash submit_vit_jobs.sh`. Ensure the output subdirectories referenced in the SLURM scripts exist **before** submitting jobs. All experiment results and `.out`/`.err` logs stay within `results/` and `outputs/`, respectively.
 
 ## Summaries and figures (CPU only)
 
